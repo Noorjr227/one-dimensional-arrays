@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+// Version 1: Two integer parameters
+int calculateBill(int itemPrice, int deliveryFee)
+{
+    return itemPrice + deliveryFee;
+}
+
+// Version 2: Three integer parameters
+int calculateBill(int itemPrice, int deliveryFee, int taxPercentage)
+{
+    int subtotal = itemPrice + deliveryFee;
+
+    int tax = subtotal * taxPercentage / 100;
+
+    return subtotal + tax;
+}
+
+// Version 3: Double and character parameters
+double calculateBill(double subtotal, char orderType)
+{
+    double deliveryFee;
+
+    if (orderType == 'R')
+    {
+        deliveryFee = 50;
+    }
+    else
+    {
+        deliveryFee = 100;
+    }
+
+    return subtotal + deliveryFee;
+}
+
+int main()
+{
+    int bill1, bill2;
+    double bill3;
+
+    bill1 = calculateBill(800, 100);
+
+    bill2 = calculateBill(800, 100, 5);
+
+    bill3 = calculateBill(800.0, 'P');
+
+    cout << "Regular Bill: Rs. " << bill1;
+
+    cout << "\nBill with Tax: Rs. " << bill2;
+
+    cout << "\nPremium Order Bill: Rs. " << bill3;
+
+    return 0;
+}
