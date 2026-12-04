@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    const int SIZE = 5;
+
+    int hours[SIZE];
+    double payRate[SIZE];
+    double grossPay[SIZE];
+
+    double totalPayroll = 0;
+
+    double highestPay = 0;
+
+    int highestEmployee = 0;
+
+    // Input employee information
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << "Enter working hours for Employee "
+             << i + 1 << ": ";
+
+        cin >> hours[i];
+
+        cout << "Enter hourly pay rate: ";
+
+        cin >> payRate[i];
+
+        grossPay[i] = hours[i] * payRate[i];
+
+        totalPayroll = totalPayroll + grossPay[i];
+
+        if (grossPay[i] > highestPay)
+        {
+            highestPay = grossPay[i];
+
+            highestEmployee = i + 1;
+        }
+    }
+
+    // Display payroll
+    cout << "\n----- Employee Payroll -----\n";
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << "\nEmployee " << i + 1;
+
+        cout << ": Hours = " << hours[i];
+
+        cout << ", Rate = " << payRate[i];
+
+        cout << ", Gross Pay = " << grossPay[i];
+    }
+
+    cout << "\n\nTotal Payroll: " << totalPayroll;
+
+    cout << "\nHighest Gross Pay: Employee "
+         << highestEmployee;
+
+    cout << " (" << highestPay << ")";
+
+    return 0;
+}
