@@ -1,0 +1,78 @@
+#include <iostream>
+using namespace std;
+
+const int SIZE = 5;
+
+// Function to input scores
+void getScores(int scores[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cin >> scores[i];
+    }
+}
+
+// Function to display scores
+void displayScores(const int scores[], int size)
+{
+    cout << "\nEntered Scores: ";
+
+    for (int i = 0; i < size; i++)
+    {
+        cout << scores[i] << " ";
+    }
+}
+
+// Function to calculate total
+int calculateTotal(const int scores[], int size)
+{
+    int total = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        total = total + scores[i];
+    }
+
+    return total;
+}
+
+// Function to find lowest score
+int findLowest(const int scores[], int size)
+{
+    int lowest = scores[0];
+
+    for (int i = 1; i < size; i++)
+    {
+        if (scores[i] < lowest)
+        {
+            lowest = scores[i];
+        }
+    }
+
+    return lowest;
+}
+
+int main()
+{
+    int scores[SIZE];
+
+    cout << "Enter 5 test scores:\n";
+
+    getScores(scores, SIZE);
+
+    displayScores(scores, SIZE);
+
+    int total = calculateTotal(scores, SIZE);
+
+    int lowest = findLowest(scores, SIZE);
+
+    double average = static_cast<double>(total) / SIZE;
+
+    cout << "\nTotal Score: " << total;
+
+    cout << "\nAverage Score: " << average;
+
+    cout << "\nLowest Score: " << lowest;
+
+    return 0;
+}
