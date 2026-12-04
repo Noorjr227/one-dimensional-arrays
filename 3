@@ -1,0 +1,56 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    const int SIZE = 6;
+
+    int marks[SIZE];
+
+    int total = 0;
+    int highest, lowest;
+
+    // Input marks
+    cout << "Enter marks for 6 students:\n";
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cin >> marks[i];
+
+        total = total + marks[i];
+    }
+
+    // Initialize highest and lowest
+    highest = marks[0];
+    lowest = marks[0];
+
+    // Display marks and find highest and lowest
+    cout << "\nStudent Marks: ";
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << marks[i] << " ";
+
+        if (marks[i] > highest)
+        {
+            highest = marks[i];
+        }
+
+        if (marks[i] < lowest)
+        {
+            lowest = marks[i];
+        }
+    }
+
+    double average = static_cast<double>(total) / SIZE;
+
+    cout << "\nTotal Marks: " << total;
+
+    cout << "\nAverage Marks: " << average;
+
+    cout << "\nHighest Marks: " << highest;
+
+    cout << "\nLowest Marks: " << lowest;
+
+    return 0;
+}
